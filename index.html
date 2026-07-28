@@ -1,0 +1,672 @@
+<title>BH Credit Repair &mdash; Rebuild Your Credit, Reclaim Your Future</title>
+
+<style>
+  :root {
+    --ink: #16231C;
+    --ink-soft: #3C4A40;
+    --paper: #F4F5EE;
+    --paper-dim: #E9EBDF;
+    --gold: #B8863A;
+    --gold-bright: #C79A44;
+    --moss: #3F6B52;
+    --rust: #A85440;
+    --line: rgba(22, 35, 28, 0.14);
+    --line-strong: rgba(22, 35, 28, 0.26);
+    --shadow: 0 20px 45px -25px rgba(22, 35, 28, 0.35);
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --sans: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, "Courier New", monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #F4F5EE;
+      --ink-soft: #C7CBBE;
+      --paper: #141B15;
+      --paper-dim: #1B241C;
+      --gold: #D9AE63;
+      --gold-bright: #E2BC7A;
+      --moss: #74A98A;
+      --rust: #CC7A64;
+      --line: rgba(244, 245, 238, 0.14);
+      --line-strong: rgba(244, 245, 238, 0.26);
+      --shadow: 0 20px 45px -25px rgba(0, 0, 0, 0.6);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #F4F5EE;
+    --ink-soft: #C7CBBE;
+    --paper: #141B15;
+    --paper-dim: #1B241C;
+    --gold: #D9AE63;
+    --gold-bright: #E2BC7A;
+    --moss: #74A98A;
+    --rust: #CC7A64;
+    --line: rgba(244, 245, 238, 0.14);
+    --line-strong: rgba(244, 245, 238, 0.26);
+    --shadow: 0 20px 45px -25px rgba(0, 0, 0, 0.6);
+  }
+  :root[data-theme="light"] {
+    --ink: #16231C;
+    --ink-soft: #3C4A40;
+    --paper: #F4F5EE;
+    --paper-dim: #E9EBDF;
+    --gold: #B8863A;
+    --gold-bright: #C79A44;
+    --moss: #3F6B52;
+    --rust: #A85440;
+    --line: rgba(22, 35, 28, 0.14);
+    --line-strong: rgba(22, 35, 28, 0.26);
+    --shadow: 0 20px 45px -25px rgba(22, 35, 28, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ---------- nav ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .navrow {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+  .brand-mark {
+    font-family: var(--serif); font-size: 22px; letter-spacing: 0.01em;
+  }
+  .brand-mark strong { color: var(--gold); font-style: italic; }
+  .brand-sub { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.08em; }
+  nav.links { display: flex; gap: 34px; }
+  nav.links a {
+    text-decoration: none; font-size: 14.5px; color: var(--ink-soft);
+    position: relative; padding-bottom: 3px;
+  }
+  nav.links a:hover { color: var(--ink); }
+  nav.links a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  nav.links a:hover::after { transform: scaleX(1); }
+  .nav-cta { display: flex; align-items: center; gap: 18px; }
+  .navmenu-btn { display: none; background: none; border: 1px solid var(--line-strong); border-radius: 4px; padding: 8px 10px; }
+  .navmenu-btn span, .navmenu-btn span::before, .navmenu-btn span::after {
+    content: ""; display: block; width: 18px; height: 1.5px; background: var(--ink); position: relative;
+  }
+  .navmenu-btn span::before { position: absolute; top: -6px; }
+  .navmenu-btn span::after { position: absolute; top: 6px; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--sans); font-size: 14.5px; font-weight: 700;
+    padding: 13px 24px; border-radius: 3px; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer; letter-spacing: 0.01em;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  }
+  .btn-gold { background: var(--gold); color: #16231C; }
+  .btn-gold:hover { background: var(--gold-bright); box-shadow: var(--shadow); transform: translateY(-1px); }
+  .btn-ghost { border-color: var(--line-strong); color: var(--ink); background: transparent; }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn-on-ink { background: var(--gold); color: var(--ink); }
+  .btn-on-ink:hover { background: var(--gold-bright); transform: translateY(-1px); }
+  .btn-sm { padding: 9px 16px; font-size: 13px; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding: 84px 0 0; overflow: hidden; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 5.4vw, 68px); line-height: 1.04; margin-top: 18px;
+  }
+  .hero h1 em { font-style: italic; color: var(--moss); }
+  .hero-sub {
+    max-width: 46ch; color: var(--ink-soft); font-size: 17.5px; margin: 22px 0 32px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
+  .trustline { display: flex; gap: 22px; flex-wrap: wrap; font-size: 13px; color: var(--ink-soft); font-family: var(--mono); }
+  .trustline span { display: inline-flex; align-items: center; gap: 6px; }
+  .trustline svg { width: 13px; height: 13px; stroke: var(--moss); }
+
+  .score-panel {
+    background: var(--paper-dim); border: 1px solid var(--line);
+    border-radius: 6px; padding: 28px 28px 22px; box-shadow: var(--shadow);
+  }
+  .score-panel .eyebrow { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;}
+  .score-canvas-wrap { position: relative; margin: 6px 0 8px; }
+  canvas#scoreChart { width: 100%; height: 150px; display: block; }
+  .score-readout {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-top: 1px solid var(--line); padding-top: 16px; margin-top: 4px;
+  }
+  .score-figure { text-align: left; }
+  .score-figure .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+  .score-figure .val { font-family: var(--serif); font-size: 34px; }
+  .score-figure.before .val { color: var(--rust); }
+  .score-figure.after .val { color: var(--moss); }
+  .score-figure.after { text-align: right; }
+  .score-arrow { font-family: var(--mono); color: var(--ink-soft); font-size: 20px; padding-bottom: 6px; }
+  .score-caption { font-size: 12.5px; color: var(--ink-soft); text-align: center; margin-top: 14px; font-family: var(--mono); }
+
+  .statbar {
+    margin-top: 64px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .statbar .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stat { padding: 26px 10px; text-align: center; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: none; }
+  .stat .val { font-family: var(--serif); font-size: 40px; color: var(--gold); }
+  .stat .lbl { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-top: 4px; }
+
+  /* ---------- section shell ---------- */
+  section { padding: 96px 0; }
+  .section-head { max-width: 60ch; margin-bottom: 52px; }
+  .section-head h2 { font-size: clamp(28px, 3.4vw, 40px); margin-top: 10px; }
+  .section-head p { color: var(--ink-soft); font-size: 16px; margin-top: 12px; }
+  .divider { border: none; border-top: 1px solid var(--line); margin: 0; }
+
+  /* ---------- services ---------- */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+  }
+  .service {
+    padding: 34px 30px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    transition: background 0.2s ease;
+  }
+  .service:hover { background: var(--paper-dim); }
+  .service .icon { width: 30px; height: 30px; stroke: var(--gold); fill: none; stroke-width: 1.4; margin-bottom: 18px; }
+  .service h3 { font-size: 19px; margin-bottom: 8px; }
+  .service p { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
+
+  /* ---------- process ---------- */
+  .process { position: relative; }
+  .process-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .process-list::before {
+    content: ""; position: absolute; top: 19px; left: 6%; right: 6%; height: 1px; background: var(--line-strong);
+  }
+  .step { position: relative; padding: 0 22px; }
+  .step .idx {
+    font-family: var(--mono); font-size: 13px; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--paper); border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 22px; position: relative; z-index: 2; color: var(--gold);
+  }
+  .step h3 { font-size: 18px; margin-bottom: 8px; }
+  .step p { font-size: 14px; color: var(--ink-soft); margin: 0; }
+
+  /* ---------- testimonials ---------- */
+  .stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .story {
+    border-top: 2px solid var(--gold); padding-top: 22px; display: flex; flex-direction: column; height: 100%;
+  }
+  .story .delta { font-family: var(--mono); font-size: 12px; color: var(--moss); letter-spacing: 0.04em; margin-bottom: 14px; }
+  .story blockquote { font-family: var(--serif); font-size: 18px; margin: 0 0 20px; line-height: 1.45; flex-grow: 1; }
+  .story .who { font-size: 13.5px; color: var(--ink-soft); font-family: var(--mono); border-top: 1px solid var(--line); padding-top: 12px; }
+  .story .who strong { color: var(--ink); font-family: var(--sans); display: block; font-size: 14.5px; margin-bottom: 2px; }
+
+  /* ---------- cta band ---------- */
+  .cta-band { background: var(--ink); color: var(--paper); border-radius: 6px; padding: 64px 56px; text-align: center; }
+  .cta-band .eyebrow { color: var(--gold); }
+  .cta-band h2 { color: var(--paper); font-size: clamp(28px, 3.6vw, 42px); margin: 14px 0 10px; }
+  .cta-band p { color: color-mix(in srgb, var(--paper) 72%, transparent); margin-bottom: 30px; }
+  .cta-band .fine { margin-top: 18px; font-family: var(--mono); font-size: 12.5px; color: color-mix(in srgb, var(--paper) 55%, transparent); }
+
+  /* ---------- contact ---------- */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .contact-info dl { display: grid; grid-template-columns: 110px 1fr; row-gap: 20px; column-gap: 16px; margin: 28px 0 0; }
+  .contact-info dt { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); padding-top: 2px; }
+  .contact-info dd { margin: 0; font-size: 16px; }
+  .contact-card {
+    background: var(--paper-dim); border: 1px solid var(--line); border-radius: 6px; padding: 34px;
+  }
+  .contact-card h3 { font-size: 21px; margin-bottom: 10px; }
+  .contact-card p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 26px; }
+  .contact-card .btn { width: 100%; justify-content: center; margin-bottom: 12px; }
+
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 56px 0 34px; }
+  .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 44px; }
+  .foot-brand p { color: var(--ink-soft); font-size: 14px; max-width: 30ch; margin-top: 14px; }
+  .foot-col h4 { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin-bottom: 16px; font-weight: 400; }
+  .foot-col a, .foot-col span { display: block; text-decoration: none; color: var(--ink-soft); font-size: 14.5px; margin-bottom: 10px; }
+  .foot-col a:hover { color: var(--gold); }
+  .foot-social { display: flex; gap: 12px; margin-top: 4px; }
+  .foot-social a {
+    width: 32px; height: 32px; border: 1px solid var(--line-strong); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .foot-social svg { width: 14px; height: 14px; stroke: var(--ink-soft); fill: none; }
+  .foot-social a:hover { border-color: var(--gold); }
+  .foot-social a:hover svg { stroke: var(--gold); }
+  .foot-bottom { display: flex; justify-content: space-between; padding-top: 24px; border-top: 1px solid var(--line);
+    font-family: var(--mono); font-size: 12px; color: var(--ink-soft); flex-wrap: wrap; gap: 10px; }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 920px) {
+    nav.links, .nav-cta .btn { display: none; }
+    .navmenu-btn { display: block; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .statbar .wrap { grid-template-columns: 1fr; }
+    .stat { border-left: none; border-top: 1px solid var(--line); }
+    .stat:first-child { border-top: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-list { grid-template-columns: 1fr; row-gap: 34px; }
+    .process-list::before { display: none; }
+    .stories { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .wrap { padding: 0 20px; }
+    .cta-band { padding: 48px 24px; }
+  }
+</style>
+
+<header class="site">
+  <div class="navrow">
+    <a href="#top" class="brand">
+      <span class="brand-mark">BH <strong>Credit</strong> Repair</span>
+    </a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#process">How It Works</a>
+      <a href="#stories">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-gold btn-sm" href="#contact">Free Consultation</a>
+      <button class="navmenu-btn" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Miami, FL &middot; Credit Restoration</span>
+          <h1>Rebuild your credit.<br><em>Reclaim</em> your future.</h1>
+          <p class="hero-sub">Miami's most trusted credit repair experts. We've helped thousands improve their credit scores and unlock financial opportunities &mdash; one dispute, one negotiation, one point at a time.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-gold">Get Free Consultation</a>
+            <a href="#process" class="btn btn-ghost">See How It Works</a>
+          </div>
+          <div class="trustline">
+            <span><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/></svg>No upfront fees</span>
+            <span><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/></svg>Money-back guarantee</span>
+            <span><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/></svg>BBB accredited</span>
+          </div>
+        </div>
+
+        <div class="score-panel">
+          <div class="eyebrow"><span>Client Trajectory</span><span>Avg. 6 mo.</span></div>
+          <div class="score-canvas-wrap"><canvas id="scoreChart" width="600" height="300"></canvas></div>
+          <div class="score-readout">
+            <div class="score-figure before">
+              <div class="lbl">Before</div>
+              <div class="val num">520</div>
+            </div>
+            <div class="score-arrow">&rarr;</div>
+            <div class="score-figure after">
+              <div class="lbl">After</div>
+              <div class="val num">720</div>
+            </div>
+          </div>
+          <div class="score-caption">Average client improvement in 6 months</div>
+        </div>
+      </div>
+
+      <div class="statbar">
+        <div class="wrap">
+          <div class="stat reveal"><div class="val num" data-count="5000" data-suffix="+">0</div><div class="lbl">Clients Helped</div></div>
+          <div class="stat reveal"><div class="val num" data-count="120" data-suffix="+">0</div><div class="lbl">Avg. Point Increase</div></div>
+          <div class="stat reveal"><div class="val num" data-count="98" data-suffix="%">0</div><div class="lbl">Success Rate</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Our Services</span>
+        <h2>Comprehensive credit repair, tailored to your report.</h2>
+        <p>Six disciplines working together &mdash; from first read of your credit file to the habits that keep your score climbing.</p>
+      </div>
+      <div class="services-grid reveal">
+        <div class="service">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7" stroke-linecap="round"/></svg>
+          <h3>Credit Analysis</h3>
+          <p>Comprehensive review of your credit reports from all three bureaus to identify errors and opportunities.</p>
+        </div>
+        <div class="service">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke-linejoin="round"/></svg>
+          <h3>Dispute Resolution</h3>
+          <p>Expert handling of disputes with creditors and bureaus to remove inaccurate or unfair items.</p>
+        </div>
+        <div class="service">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 12l4-4 4 4 6-6 4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Debt Negotiation</h3>
+          <p>Negotiate with creditors to settle debts and remove negative marks from your credit report.</p>
+        </div>
+        <div class="service">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M21 7v6M21 7h-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Credit Building</h3>
+          <p>Strategic guidance to build positive credit history and maintain a healthy credit score.</p>
+        </div>
+        <div class="service">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5-10-5zM6 10.5V15c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Financial Education</h3>
+          <p>Learn best practices for managing credit and maintaining financial health long-term.</p>
+        </div>
+        <div class="service">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V7a4 4 0 018 0v4" stroke-linecap="round"/></svg>
+          <h3>Identity Protection</h3>
+          <p>Monitor your credit and protect against identity theft with our ongoing support services.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" style="background:var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How It Works</span>
+        <h2>Four steps, start to finish.</h2>
+        <p>A simple, transparent process &mdash; the same one we've run for over five thousand clients.</p>
+      </div>
+      <div class="process-list reveal">
+        <div class="step">
+          <div class="idx num">01</div>
+          <h3>Free Consultation</h3>
+          <p>Schedule a no-obligation consultation. We'll review your credit situation and create a personalized action plan.</p>
+        </div>
+        <div class="step">
+          <div class="idx num">02</div>
+          <h3>Credit Analysis</h3>
+          <p>We pull and analyze your credit reports from all three bureaus, identifying errors and negative items.</p>
+        </div>
+        <div class="step">
+          <div class="idx num">03</div>
+          <h3>Dispute &amp; Repair</h3>
+          <p>Our experts challenge inaccurate items, negotiate with creditors, and work to remove negative marks.</p>
+        </div>
+        <div class="step">
+          <div class="idx num">04</div>
+          <h3>Monitor &amp; Improve</h3>
+          <p>Track your progress with regular updates and continue building positive credit history.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Success Stories</span>
+        <h2>Real results from real clients in Miami.</h2>
+      </div>
+      <div class="stories reveal">
+        <div class="story">
+          <div class="delta num">540 &rarr; 720 &middot; +180 pts &middot; 8 months</div>
+          <blockquote>"BH Credit Repair helped me increase my score in just 8 months. I was finally able to buy my first home in Miami!"</blockquote>
+          <div class="who"><strong>Maria Rodriguez</strong>Miami Beach, FL</div>
+        </div>
+        <div class="story">
+          <div class="delta num">+150 pts &middot; 12 items removed</div>
+          <blockquote>"Professional, transparent, and effective. They removed 12 negative items from my report and my score jumped 150 points!"</blockquote>
+          <div class="who"><strong>James Thompson</strong>Coral Gables, FL</div>
+        </div>
+        <div class="story">
+          <div class="delta num">Post-bankruptcy recovery</div>
+          <blockquote>"After bankruptcy, I thought my credit was ruined forever. BH Credit Repair gave me hope and results. Highly recommend!"</blockquote>
+          <div class="who"><strong>Carlos Mendez</strong>Kendall, FL</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <span class="eyebrow">Ready When You Are</span>
+        <h2>Ready to transform your credit?</h2>
+        <p>Join thousands of satisfied clients who've improved their credit scores with BH Credit Repair.</p>
+        <a href="#contact" class="btn btn-on-ink">Get Your Free Consultation Today</a>
+        <div class="fine">No credit card required &nbsp;&middot;&nbsp; 100% confidential</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <span class="eyebrow">Get Started Today</span>
+          <h2 style="margin-top:10px; font-size:clamp(26px,3vw,34px);">Call, text, or email &mdash; we reply within 24 hours.</h2>
+          <dl>
+            <dt>Location</dt><dd>Miami, Florida</dd>
+            <dt>Phone</dt><dd class="num">(305) 555-0123</dd>
+            <dt>Email</dt><dd>info@bhcreditrepair.com</dd>
+            <dt>Hours</dt><dd>Mon&ndash;Fri, 9AM&ndash;6PM EST</dd>
+          </dl>
+        </div>
+        <div class="contact-card reveal">
+          <h3>Free Consultation</h3>
+          <p>No obligation, no cost &mdash; just a clear plan for your credit.</p>
+          <a href="tel:+13055550123" class="btn btn-gold num">Call (305) 555-0123</a>
+          <a href="mailto:info@bhcreditrepair.com" class="btn btn-ghost">Email Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="brand-mark">BH <strong>Credit</strong> Repair</span>
+        <p>Miami's trusted partner in credit restoration and financial empowerment.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14V9z"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke-linecap="round"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="3" height="10"/><circle cx="5.5" cy="5.5" r="1.6"/><path d="M11 19v-6.5c0-1.5 1.2-2.5 2.7-2.5 1.6 0 2.3 1 2.3 2.7V19h-3v-5.5c0-.8-.4-1.3-1-1.3s-1 .5-1 1.3V19h-3"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.4"/><circle cx="16.6" cy="7.4" r="0.7" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <a href="#services">Services</a>
+        <a href="#process">How It Works</a>
+        <a href="#stories">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <span class="num">(305) 555-0123</span>
+        <span>info@bhcreditrepair.com</span>
+        <span>Miami, Florida</span>
+        <span>Mon&ndash;Fri: 9AM&ndash;6PM EST</span>
+      </div>
+      <div class="foot-col">
+        <h4>Trust</h4>
+        <span>No upfront fees</span>
+        <span>Money-back guarantee</span>
+        <span>BBB accredited</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 BH Credit Repair. All rights reserved.</span>
+      <span>Designed for a modern, mobile-first Miami audience.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // reveal on scroll
+    var els = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !reduce) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0, rootMargin: "0px 0px -60px 0px" });
+      els.forEach(function (el) { io.observe(el); });
+      // safety net: some embeds/older browsers never fire IO reliably —
+      // never let content stay permanently invisible.
+      setTimeout(function () {
+        els.forEach(function (el) { el.classList.add("in"); });
+        io.disconnect();
+      }, 2500);
+    } else {
+      els.forEach(function (el) { el.classList.add("in"); });
+    }
+
+    // count-up stats
+    var counters = document.querySelectorAll("[data-count]");
+    function animateCount(el) {
+      var target = parseInt(el.getAttribute("data-count"), 10);
+      var suffix = el.getAttribute("data-suffix") || "";
+      if (reduce) { el.textContent = target.toLocaleString() + suffix; return; }
+      var start = null, dur = 1400;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if ("IntersectionObserver" in window) {
+      var co = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { animateCount(e.target); co.unobserve(e.target); }
+        });
+      }, { threshold: 0.6 });
+      counters.forEach(function (c) { co.observe(c); });
+    } else {
+      counters.forEach(animateCount);
+    }
+
+    // ascending score line chart
+    var canvas = document.getElementById("scoreChart");
+    if (canvas && canvas.getContext) {
+      var ctx = canvas.getContext("2d");
+      var dpr = window.devicePixelRatio || 1;
+      var cssW = canvas.clientWidth || 600, cssH = 150;
+      canvas.width = cssW * dpr; canvas.height = cssH * dpr;
+      ctx.scale(dpr, dpr);
+
+      // synthetic 6-month trajectory 520 -> 720 with realistic noise
+      var points = [520, 538, 552, 561, 585, 601, 612, 634, 648, 655, 671, 689, 700, 712, 720];
+      var min = 500, max = 730;
+      function xy(i, v) {
+        var x = (i / (points.length - 1)) * (cssW - 4) + 2;
+        var y = cssH - ((v - min) / (max - min)) * (cssH - 20) - 10;
+        return [x, y];
+      }
+      var styles = getComputedStyle(document.documentElement);
+      var gold = styles.getPropertyValue("--gold").trim() || "#B8863A";
+      var moss = styles.getPropertyValue("--moss").trim() || "#3F6B52";
+      var line = styles.getPropertyValue("--line").trim() || "rgba(0,0,0,.1)";
+
+      function drawGrid() {
+        ctx.strokeStyle = line; ctx.lineWidth = 1;
+        for (var g = 1; g < 4; g++) {
+          var y = (cssH / 4) * g;
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cssW, y); ctx.stroke();
+        }
+      }
+
+      function drawPath(progress) {
+        ctx.clearRect(0, 0, cssW, cssH);
+        drawGrid();
+        var count = Math.max(2, Math.floor(points.length * progress));
+        ctx.beginPath();
+        for (var i = 0; i < count; i++) {
+          var p = xy(i, points[i]);
+          if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        }
+        var grad = ctx.createLinearGradient(0, 0, cssW, 0);
+        grad.addColorStop(0, moss);
+        grad.addColorStop(1, gold);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.4;
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        // fill under curve
+        var lastPt = xy(count - 1, points[count - 1]);
+        ctx.lineTo(lastPt[0], cssH);
+        ctx.lineTo(xy(0, points[0])[0], cssH);
+        ctx.closePath();
+        var fillGrad = ctx.createLinearGradient(0, 0, 0, cssH);
+        fillGrad.addColorStop(0, "rgba(184,134,58,0.16)");
+        fillGrad.addColorStop(1, "rgba(184,134,58,0)");
+        ctx.fillStyle = fillGrad;
+        ctx.fill();
+
+        // endpoint dot
+        ctx.beginPath();
+        ctx.arc(lastPt[0], lastPt[1], 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = gold;
+        ctx.fill();
+      }
+
+      if (reduce) {
+        drawPath(1);
+      } else {
+        var t0 = null, duration = 1600;
+        function frame(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min((ts - t0) / duration, 1);
+          drawPath(1 - Math.pow(1 - p, 2));
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+    }
+  })();
+</script>
